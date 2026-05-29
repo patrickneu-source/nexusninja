@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Avalara Presales Sales Tax Risk Assessment – Nexus Ninja Template</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --avalara-orange: #ff6a00;
+      --avalara-dark: #333333;
+      --accent-light: #fff5ec;
+      --border-color: #d0d4d9;
+      --low-risk: #e5f5e0;
+      --med-risk: #fff7d6;
+      --high-risk: #fee0d2;
+      --gap-present: #ffe4e1;
+      --gap-none: #e0f7fa;
+      --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-body);
+      margin: 0;
+      padding: 0;
+      color: var(--avalara-dark);
+      background-color: #ffffff;
+      line-height: 1.4;
+    }
+
+    .report {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    h1, h2, h3, h4 {
+      font-weight: 600;
+      color: vr(--avalara-dark);
+      margin-top: 0;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      border-bottom: 4px solid var(--avalara-orange);
+      padding-bottom: 0.4rem;
+      margin-bottom: 0.4rem;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      border-left: 5px solid var(--avalara-orange);
+      padding-left: 0.5rem;
+      margin-top: 2.2rem;
+      margin-bottom: 0.8rem;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      margin-top: 1.4rem;
+      margin-bottom: 0.4rem;
+    }
+
+    h4 {
+      font-size: 1rem;
+      margin-top: 1rem;
+      margin-bottom: 0.35rem;
+      font-weight: 600;
+    }
+
+    p {
+      margin: 0.3rem 0 0.6rem;
+    }
+
+    .subtle {
+      color: #666666;
+      font-size: 0.9rem;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 32px;
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+    }
+
+   .meta-label {
+      font-weight: 600;
+      min-width: 120px;
+    }
+
+    .placeholder {
+      color: #999999;
+      font-style: italic;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      border: 1px solid var(--border-color);
+      background-color: #fafbfc;
+      margin-right: 6px;
+      margin-bottom: 4px;
+    }
+
+    .chip {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      background-color: var(-accent-light);
+      border: 1px solid #ffd4b3;
+      margin: 0 4px 4px 0;
+    }
+
+    .section {
+      margin-top: 24px;
+      padding: 16px 18px 20px;
+      border-radius: 6px;
+      border: 1px solid #e4e7eb;
+      background-color: #ffffff;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .section-header-title {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .section-tag {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #888888;
+    }
+
+    .guidance {
+      background-color: #f7f9fb;
+      border-left: 4px solid #cfd6de;
+      padding: 8px 10px 8px 12px;
+      margin: 8px 0 10px;
+      font-size: 0.86rem;
+    }
+
+    .guidance strong {
+      font-weight: 600;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 10px;
+      font-size: 0.9rem;
+    }
+
+    thead tr {
+      background-color: #f4f5f7;
+    }
+
+    th, td {
+      padding: 6px 8px;
+      border: 1px solid #dfe3e8;
+      vertical-align: top;
+    }
+
+    th {
+      text-align: left;
+      font-weight: 600;
+    }
+
+    .nowrap {
+      white-space: nowrap;
+    }
+
+    .text-right {
+      text-align: right;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    .risk-low {
+      background-color: var(--low-risk);
+    }
+
+    .risk-med {
+      background-color: var(--med-risk);
+    }
+
+    .risk-high {
+      background-color: var(--high-risk);
+    }
+
+    .gap-present {
+      background-color: var(--gap-present);
+    }
+
+    .gap-none {
+      background-color: var(--gap-none);
+    }
+
+    .flex {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .flex-col {
+      flex: 1 1 260px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      font-size: 0.75rem;
+      border-radius: 4px;
+      border: 1px solid #ccd1d9;
+      background-color: #f3f5f7;
+      margin-left: 4px;
+    }
+
+    .print-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid #e0e4ea;
+      padding: 8px 16px;
+      margin: 0 -16px 16px;
+      display: flex;
+      justify-conten: flex-end;
+    }
+
+    .btn {
+      border-radius: 999px;
+      border: 1px solid var(--avalara-orange);
+      background-color: var(--avalara-orange);
+      color: #ffffff;
+      font-size: 0.9rem;
+      padding: 6px 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn.secondary {
+      background-color: #ffffff;
+      color: var(--avalara-orange);
+      margin-right: 8px;
+    }
+
+    .btn-icon {
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    .small {
+      font-size: 0.85rem;
+    }
+
+    .muted {
+      color: #777777;
+    }
+
+    .divider {
+      border-top: 1px solid #e2e5ea;
+      margin: 12px 0;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 60px;
+      resize: vertical;
+      font-family: inherit;
+      font-size: 0.9rem;
+      padding: 6px 8px;
+      border-radius: 4px;
+      border: 1px solid #d0d4d9;
+    }
+
+    .cover-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .logo-box {
+      width: 140px;
+      height: 42px;
+      border-radius: 4px;
+      border: 1px dashed #d0d4d9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: #aaaaaa;
+    }
+
+    .page-break {
+      page-break-before: always;
+      margin-top: 24px;
+    }
+
+    @media (max-width: 720px) {
+      h1 {
+        font-size: 1.75rem;
+      }
+      .two-col {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .print-bar {
+        justify-content: space-between;
+      }
+    }
+
+    @media print {
+      body {
+        background-color: #fffff;
+      }
+      .print-bar {
+        display: none !important;
+      }
+     .section {
+        page-break-inside: avoid;
+      }
+      a[href]:after {
+        content: "";
+      }
+    }
+  </style>
+</head>
+<body>
+  <di class="report">
+    <div class="print-bar">
+      <button class="btn secondary" type="button" oncick="toggleAllGuidance()">
+        <span class="btn-icon">💡</span>
+        Toggle guidance
+      </button>
+      <buton class="btn" type="button" onclick="window.print()">
+        <span class="tn-icon">🖨</span>
+        Export / Print PDF
+      </button>
+    </div>
+
+    <!-- COVER PAGE -->
+    <section class="section" id="cover-page">
+     <div class="cover-header">
+        <div>
+          <div class="section-tag">resales Diagnostics</div>
+          <h1>Sales Tax Nexus & Risk Assessment</h1>
+          <p class="subtle">
+            Tailored assessment of economic and physical nexus exposure, compliance gaps, and remediation options.
+          </p>
+        </div>
+        <div class="logo-box">
+          Avalara Branding / Logo
+        </div>
+      </div>
+
+      <div class="meta-row">
+        <div class="meta-label">Customer name</div>
+        <div class="meta-value placeholder">[Insert customer legal entity name]</div>
+      </div>
+      <div class="meta-row">
+        <div class="meta-label">Primary contact</div>
+        <div class="meta-value placeholder">[Insert customer contact name, title, email]</div>
+      </div>
+      <div class="meta-row">
+        <div class="meta-label">Assessment date</div>
+        <div class="meta-value placeholder">[MM/DD/YYYY]</div>
+      </div>
+      <div class="meta-row">
+        <div class="meta-label">Prepared by</div>
+        <div class="meta-value placeholder">[Avalara / Partner contact and team]</div>
+      </div>
+      <div class="meta-row">
+        <div class="meta-label">Engagement scope</div>
+        <div class="meta-value placeholder">
+          [e.g., U.S. sales tax nexus exposure across 50 states & D.C. for Shopify storefront and related channels]
+        </div>
+      </div>
+
+      <div class="guidance" data-guidance="true">
+        <strong>How to use this template:</strong> Complete the cover page after discovery. This report is intended for
+        presales / diagnostic conversations and is not a formal tax opinion. Clearly document assumptions and inputs,
+        and highlight where figures are esimates rather than final liability calculations.
+      </div>
+    </section>
+    <!-- EXECUTIVE SUMMARY -->
+    <section class="section page-break" id="executive-summary">
+      <div class="section-header">
+        <div class="section-header-title">
+          <h2>1. Executive Summary</h2>
+        </div>
+        <div class="pill">For customer-facing delivery</div>
+      </div>
+
+      <div class="guidance" data-guidance="true">
+        Summarize the customer’s overall nexus and compliance posture in 3–5 short paragraphs. Focus on where they are
+        currently compliant, where exposure is concentrated, and the recommended remediation path (e.g., registrations,
+        VDAs, monitoring only). Avoid technical detail; those appear in later sections.
+      </div>
+
+      <h3>1.1 Overall nexus and risk profile</h3>
+      <p class="placeholder">
+        [Example: Based on your current activities and sales footprint, you appear to have established sales tax nexus
+        in approxmately X–Y U.S. jurisdictions. Nexus drivers include both economic thresholds (sales volume) and
+       physical presence (e.g., inventory, employees, third-party logistics). We identified Z jurisdictions where
+        obligations appear to be met today, and N where additional registration or remediation may be warranted.]
+      </p
+
+      <h3>1.2 High-priority jurisdictions</h3>
+      <p class="placeholder">
+        [List 3–7 states or jurisdiction groups with the most material risk (e.g., highest estimated exposure or
+        earliest nexus dates). For each, summarize why it matters, whether the customer is currently registered, and
+        what action is recommended.]
+      </p>
+
+      <h3>1.3 Key recommendations</h3>
+      <ul>
+        <li class="placeholder">[Register and begin collection in: &lt;state list&gt; by &lt;target date&gt;]</li>
+        <li class="placeholder">[Consider voluntary disclosure agreements (VDAs) in: &lt;state list&gt;]</li>
+        <li class="placeholder">[Continue to monitor activity in: &lt;state list&gt; (no immediate action)]</li>
+        <li class="placeholder">[Implement automation for calculation, returns, and exemption certificate management]</li>
+      </ul>
+    </section>
+
+    <!-- METHODOLOGY -->
+    <section class="section page-break" id="methodology">
+      <div class="section-header">
+        <div class="section-header-title">
+          <h2>2. Methodology</h2>
+        </div>
+        <div class="pill">Transparency for auditors & stakeholders</div>
+      </div>
+
+      <div class="guidance" data-guidance="true">
+        Document the data sources, lookback periods, and approach used. Align language to Avalara’s Sales Tax Risk
+        Assessment and Premium Sales Tax Risk Assessment methodologies. Call out data gaps, exclusons, and any
+        simplifying assumptions.
+      </div>
+
+      <h3>2.1 Scpe and objectives</h3>
+      <ul>
+        <li class="placeholder">
+          [Objective: Evaluate where the custoer has likely established sales tax nexus (economic and physical) and
+         estimate directional exposure for uncollected tax, interest, and penalties.]
+        </li>
+        <li class="placeholder">
+          [Scope: U.S. states and D.C.; sales tax, use tax were applicable; channels in scope – e.g., Shopify storefront,
+          marktplaces, wholesale, in-person sales.]
+        </li>
+      </ul>
+
+      <h3>22 Data sources</h3>
+      <div class="two-col">
+        <div>
+          <ul
+            <li class="placeholder">
+              [Customer-provided transctional data: e.g., Shopify exports (gross/net sales, ship-to state, tax collcted),
+              marketplace payout reports, ERP/GL extracts.]
+            </li>
+            <li class="placeholder">
+              [Customer nexus / registration questionnaire: entity locations, employees, contractors, inventory, drop
+              ship arrangements, trade shows, click-through / affiliate relationships.]
+            </li>
+          </ul>
+        </div>
+        <div>
+          <ul>
+            <li class="placeholder">
+              [Avalara resources: state economic nexus thresholds and guidance; internal PSTRA / Sales Tax Risk
+              Assessment workflows; taxability and registration reference materials.]
+            </li>
+           <li class="placeholder">
+              [Lookback calculator / summary outputs where available (e.g., if Premium STRA or similar analysis has
+              been performed).]
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>2.3 Lookback periods and thresholds</h3>
+      <p class="placeholder">
+        [Describe: (a) lookback period used for economic nexus (e.g., prior 12 months, prior calendar year, current +
+        prior year), (b) how historical nexus dates were approximated, and (c) whether thresholds were evaluated on
+        gross sales, taxable sales, or a combination including marktplace sales.]
+      </p>
+
+      <h3>2.4 Limitations and assumptions</h3>
+      <ul>
+        <li class="placeholder">
+          [Note data limitations (e.g., missing historical detail, inability to fully separate marketplace vs. direct
+          sales, incomplete registration history) and how they may affect estimates.]
+        </li>
+        <li class="placeholder">
+          [Clarify that results are directional and should not be construed as legal or tax advice; final decisions
+          should be made in consultation with qualified tax professionals.]
+        </li>
+      </ul>
+    </section>
+
+    <!-- CUSTOMER PROFILE -->
+    <section class="section page-break" id="customer-profile">
+      <div class="section-header">
+        <div class="section-header-title">
+          <h2>3. Customer Profile</h2>
+        </div>
+        <div class="pill">Discovery snapshot</div>
+      </div>
+
+      <div class="guidance" data-guidance="true">
+        Capture a concise profile of the business. This should be populated during discovery and validated prior to
+        sharing the report externally.
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th colspan="2">Business overview</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="nowrap">Legal entity / DBA</td>
+            <td class="placeholder">[Legal entity name, DBA(s)]</td>
+          </tr>
+          <tr>
+            <td>Industry / vertical</td>
+            <td class="placeholder">[e.g., DTC ecommerce – apparel; B2B SaaS; marketplace seller; manufacturer]</td
+         </tr>
+          <tr>
+            <td>Products / services</td>
+           <td class="placeholder">[High-level description, including ny special categories: digital, services, bev/alc, etc.]</td>
+          </tr>
+          <tr>
+            <td>Primary selling channels</td>
+            <td class="placeholder">[e.g., Shopify, other ecommerce platforms, marketplaces, wholesale, brick & mortar]</td>
+          </tr>
+          <tr>
+            <td>Annual revenue (approx.)</td>
+            <td class="placeholder">[$X–Y million; specify fiscal year]</td>
+          </tr>
+          <tr>
+            <td># of U.S. urisdictions with sales</td>
+            <td class="placeholder">[Count of states + D.C. where sales ocurred in lookback period]</td>
+          </tr>
+          <tr>
+            <td># of U.S. jurisdictions currently registered</td>
+            <td class="placeholder">[Number and list; clarify sales tax vs. seller’s use, if relevant]</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <table>
+        <thead>
+          <tr>
+            <th colspan="2">Operations & footprint</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Physical locations</td>
+            <td class="placeholder">
+              [Headquarters, offices, warehouses, 3PL locations, owned / leased facilities with inventory or staff]
+            </td>
+          </tr>
+          <tr>
+            <td>Employees & contractors</td>
+            <td class="placeholder">
+              [States with employees or contractors performing sales, service, installation, fulfillment, or support]
+            </td>
+          </tr>
+          <tr>
+            <td>Inventory & fulfillment</td>
+            <td class="placeholder">
+              [Locations of owned inventory (including FBA / 3PL), drop-ship arrangements, consignment relationships]
+            </td>
+          </tr>
+          <tr>
+            <td>Marketplaces</td>
+            <td class="placeholder">
+             [List marketplaces where the customer sells, and whether the facilitator is responsible for collection]
+            </td
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- NEXUS ANALYSIS -->
+    <section class="section page-break" id="nexus-analysis">
+      <div class="section-header">
+        <div class="section-header-title">
+          <h2>4. Nexus Analysis</h2>
+        </div>
+        <div class="pill">Economic,physical, marketplace & affiliate</div>
+      </div>
+
+      <div class="guidnce" data-guidance="true">
+        Use this section to summarize how nexus was evaluated for each state. Capture both economic and physical
+       triggers, plus marketplace, click-through, and affiliate considerations. eference any state-specific nuances
+        in the findings section.
+      </div>
+
+      <h3>4.1 Summary by nexus type</h3>
+      <div class="two-col">
+        <div>
+          <table>            <thead>
+              <tr>
+                <th>Nexus type</th>
+                <th>States impacted (count)</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+             <tr>
+                <td>Economic nexus</td>
+                <td class="placeholder">[e.g., 18]</td>
+                <td class="placeholder">[States where thresholds appear met or exceeded based on lookback period]</td>
+              </tr>
+              <tr>
+                <td>Physical pesence</td>
+                <td class="placeholder">[e.g., 6]</td>
+                <td class="placeholder">[Locations, inventory, personnel, or activity-based triggers]</td>
+              </tr>
+             <tr>
+                <td>Marketplace-only</td>
+                <td class="placeholder">[e.g., 9]</td>
+                <td class="placeholder">
+                  [States where facilitator likely collects; focus on direct-channel exposure vs. marketplace]
+                </td>
+              </tr>
+              <tr>
+                <td>Affiliate / click-through</td>
+                <td class="placeholder">[e.g., 2–3 (potential)]</td>
+                <td class="placeholder">
+                  [Affiliate marketing, referrals, online advertising arrangements requiring further review]
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+         <ul>
+            <li><span class="chip">Economic nexus</span> Sales or transation thresholds met based on state rules.</li>
+            <li><span class="chip">Physical presence</span> Facilities, inventory, staff, or in-state actvities.</li>
+            <li><span class="chip">Marketplace facilitator</span> Sales through platforms that may collect on the seller’s behalf.</li>
+            <li><span class="chip">Click-through / affiliate</span> Nexus created via referrals, affiliate links, or marketing partners.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>4.2 Economic nexus threshold evaluation by state</h3>
+      <p class="small muted">
+        Use this table to record state-by-state threshold evaluations (free Avalara tools and internal reference
+        materials can be used to obtain current thresholds and evaluation rules).
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>State</th>
+            <th>Threshold type</th>
+            <th>Threshold</th>
+            <th>Evaluation period</th>
+            <th>Included transactions (summary)</th>
+            <th>Customer activity (latest period)</th>
+            <th>Nexus status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="placeholder">[e.g., CA]</td>
+            <td class="placeholder">[Sales only / sales + transactions]</td>
+            <td class="placeholder">[e.g., $500,000]</td>
+            <td class="placeholder">[Prior calendar year / rolling 12 months]</td>
+            <td class="placeholder">[Retail sales incl. marketplace, exempt sales, etc.]</td>
+            <td class="placeholder">[Customer sales into state, including marketplace and direct]</td>
+            <td class="placeholder">[Met / Not met / Near threshold]</td>
+          </tr>
+          <tr>
+            <td class="placeholder">[State]</td>
+            <td class="placeholder">[Type]</td>
+            <td class="placeholder">[Threshold]</td>
+            <td class="placeholder">[Period]</td>
+            <td class="placeholder">[Included]</td>
+            <td class="placeholder">[Activity]</td>
+            <td class="placeholder">[Status]</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>4.3 Physical presence indicators</h3>
+      <div class="flex">
+        <div class="flex-col">
+          <table>
+            <thead>
+              <tr>
+                <th>Trigger</th>
+                <th>States</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Offices / facilities</td>
+                <td class="placeholder">[List states]</td>
+              </tr>
+              <tr>
+                <td>Warehouses / 3PL / FBA</td>
+                <td class="placeholder">[List states]</td>
+              </tr>
+              <tr>
+                <td>Employees / contractors</td>
+                <td class="placeholder">[List states; specify roles]</td>
+              </tr>
+              <tr>
+                <td>On-site services / installations</td>
+                <td class="placeholder">[States with field activity]</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="flex-col">
+          <table>
+            <thead>
+              <tr>
+                <th>Other triggers</th>
+                <th>States</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Trade shows, events</td>
+                <td class="placeholder">[States & frequency]</td>
+              </tr>
+              <tr>
+                <td>Drop shipments</td>
+                <td class="placeholder">[States where third parties ship to customers]</td>
+              </tr>
+              <tr>
+                <td>Inventory on consignment</td>
+                <td class="placeholder">[States]</td>
+              </tr>
+              <tr>
+                <td>Other (specify)</td>
+                <td class="placeholder">[Description and states]</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h3>4.4 Marketplace facilitator considerations</h3>
+      <p class="placeholder">
+        [Summarize where marketplaces are likely already collecting and remitting on the customer’s behalf, and where
+        direct-channel sales may still create obligations. Note any states where marketplace sales are excluded from
+        nexus threshold calculations vs. those where they are included.]
+      </p>
+
+      <h3>4.5 Click-through & affiliate nexus</h3>
+      <p class="placeholder">
+        [Document any affiliate marketing, referral, or click-through relationships that could create nexus in specific
+        states. Note that these rules can be highly state-specific and may require more detailed legal analysis.]
+      </p>
+    </section>
+
+    <!-- RISK SCORING MATRIX -->
+    <section class="section page-break" id="risk-matrix">
+      <div clss="section-header">
+        <div class="section-header-title">
+          <h2>5. Risk Scoring Matrix</h2>
+        </div>
+        <div class="pill">Visual heat map by state</div>
+      </div>
+
+      <div class="guidance" data-guidance="true">
+        Assign a qualitative risk rating (High / Medium / Low) for each jurisdiction based on nexus triggers, timing,
+        and estimated exposure. Use consistent criteria and document them below.
+      </div>
+
+      <h3>5.1 Scoring criteria</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Risk level</th>
+            <th>Definition</th>
+            <th>Example indicators</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="risk-high">
+            <td><strong>High</strong></td>
+            <td>Likely nexus with material unremitted tax and longer lookback period.</td>
+            <td>
+              <ul>
+                <li>Threshold clearly exceeded for multiple years</li>
+                <li>Physcal presence with sales; no registration</li>
+                <li>Meaningful audit or penalty risk</li>
+              </ul>
+            </td>
+          </tr>
+          <tr class="risk-med">
+            <td><strong>Medium</strong></td>
+            <td>
+              Possible or emerging nexus; exposure appears limited or recent, or registration partially addresses risk.
+            </td>
+            <td>
+              <ul>
+                <li>Near or just above threshold</li>
+                <li>Recent nexus start date with low historic volume</li>
+                <li>Marketplace-only sales or mixed status</li>
+              </ul>
+            </td>
+          </tr>
+          <tr class="risk-low">
+            <td><strong>Low</strong></td>
+            <td>Limited or no expected exposure based on current activity and guidance.</td>
+            <td>
+              <ul>
+                <li>Below threshold and no physical presence</li>
+                <li>No taxable sales into the state</li>
+                <li>Marketplace-only sales where facilitator collects</li>
+              </ul>
+            </td>
+          </tr>
+        </tboy>
+      </table>
+
+      <h3>5.2 Heat map / scoring table</h3>
+      <table>
+       <thead>
+          <tr>
+            <th>State</th>
+            <th>Risk level</th>
+            <th>Primary drivers</th>
+            <th>Recommended action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="risk-high">
+            <td class="nowrap">[State]</td>
+            <td><strong>High</strong></td>
+            <td class="placeholder">[e.g., Economic threshold exceeded for 3 years; unregistered; physical inventory]</td>
+            <td class="placeholder">[Register + consider VDA]</td>
+          </tr>
+          <tr class="risk-med">
+            <td class="nowrap">[State]</td>
+           <td><strong>Medium</strong></td>
+            <td class="placeholder">[Near threshold; small historical gap]</td>
+            <td class="placeholder">[Register prospectively; monitor history for potential remediation]</td>
+          </tr>
+          <tr class="risk-low">
+            <td class="nowrap">[State]</td>
+            <td><strong>Low</strong></td>
+            <td class="placeholder">[Low volume; below threshold; marketplace-only]</td>
+            <td class="placeholder">[Monitor only]</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- FINDINGS & RECOMMENDATIONS -->
+    <section class="section page-break" id="findings-recommendations">
+      <div class="section-header">
+        <div class="section-header-title">
+          <h2>6. Findings & Recommendations</h2>
+        </div>
+        <div class="pill">State-by-state details</div>
+      </div>
+
+      <div class="guidance" data-guidance="true">
+        Use this section as the main narrative for each state. Capture nexus status, key facts, and concrete
+        recommendations (e.g., register, VDA, monitor). Keep language customer-friendly and avoid internal jargon.
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>State</th>
+            <th>Nexus status</th>
+            <th>Summary of findings</th>
+            <th>Recommended action</th>
+            <th>Priority</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="nowrap placeholder">[State]</td>
+            <td class="placeholder">[Economic / Physical / Marketplace-only / None]</td>
+            <td class="placeholder">
+              [Brief narrative: what drives nexus, whether thresholds were met, key dates, marketplace vs. direct sales,
+              and any special rules.]
+            </td>
+            <td class="placeholder">
+              [e.g., Register and begin collection; evaluate VDA; continue to monitor; no action t this time.]
+            </td>
+            <td class="placeholder">[High / edium / Low]</td>
+          </tr>
+          <tr>
+            <td class="nowrap placeholder">[State]</td>
+            <td class="placeholder">[Status]</td>
+            <td class="placeholder">[Summary]</td>
+            <td class="placeholder">[Action]</td>
+            <td class="placeholder">[Priority]</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>6.1 Thematic observations</h3>
+      <p class="placeholder">
+        [Highlight cross-state patterns (e.g., marketplaces vs. direct, regional concentration, recurring data or
+        registration issues) that would be useful in executive discussions.]
+      </p>
+    </section>
+
+    <!-- COMPLIANCE GAP ANALYSIS -->
+    <section class="section page-break" id="compliance-gap">
+      <div class="section-header">
+        <div class="section-header-title">
+          <h2>7. Compliance Gap Analysis</h2>
+        </div>
+        <div class="pill">Current vs. required state</div>
+      </div>
+
+      <div class="guidance" data-guidance="true">
+        Compare the customer’s current compliance posture (registations, collection, filing) against the obligations
+        identified in this assessment. Use the gap status column to highlight where action is needed.
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>State</th>
+           <th>Current status</th>
+            <th>Identified obligation</th>
+            <th>Gap description</th>
+            <th>Gap status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="gap-present">
+            <td class="nowrap placeholder">[State]</td>
+            <td class="placeholder">
+              [e.g., Not registered; tax not collected; returns not filed]
+            d>
+            <td class="placeholder">
+              [Registration and ongong filing likely required based on nexus analysis]
+            </td>
+           <td class="placeholder">
+              [Describe gap in simple language which period(s) and activities appear uncovered]
+            </td>
+           <td><strong>Gap present</strong></td>
+          </tr>
+          <tr class="gap-none">
+            <td class="nowrap placeholder">[State]</td>
+            <td class="placeholder">
+              [Registered; tax collected on taxable sales; returns filed]
+            </td>
+            <td class="placeholder">
+              [Obligations appear met based on information provided]
+            </td>
+            <td class="placeholder">
+              [Note any caveats or data dependencies, e.g., exempt sales certification]
+            </td>
+            <td><strong>No material gap</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- FINANCIAL EXPOSURE ESTIMATE -->
+    <section class="section page-break" id="financial-exposure">
+      <div class="section-header">
+        <div class="section-header-title">
+          <h2>8. Financial Exposure Estimate</h2>
+        </div>
+        <div class="pill">Directional, not a formal tax opinion</div>
+      </div>
+
+      <div class="guidane" data-guidance="true">
+        Provide directional estimates of potential back-tax, interest, and penalties by state, based on the lookback
+        period and available data. State clearly that these are estimates, not binding calculations.
+      </div>
+
+      <p class="small muted">
+        All amounts below are preliminary estimates based on data provided by the customer and standard assumptions
+        regarding lookback periods, effective dates, and penalty/interest calculations. Final liabilities may differ
+       once detailed state-by-state analysis is completed.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>State</th>
+           <th>Estimated lookback period (years)</th>
+            <th class="text-righ">Estimated unremitted tax</th>
+            <th class="text-right">Estimated interest</th>
+            <th class="text-ight">Estimated penalties</th>
+            <th class="text-right">Total estiated exposure</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="nowrap placeholder">[State]</td>
+            <td class="placeholder">[e.g., 3]</td>
+            <td class="text-right placeholder">[$X,XXX]</td>
+            <td class="text-right placeholder">[$XXX]</td>
+            <td class="text-right placeholder">[$XXX]</td>
+            <td class="text-right placeholder">[$X,XXX]</td>
+          </tr>
+          <tr>
+            <td class="nowrap placeholder">[State]</td>
+            <td class="placeholder">[Years]</td>
+            <td class="text-right placeholder">[$]</td>
+           <td class="text-right placeholder">[$]</td>
+            <td class=text-right placeholder">[$]</td>
+            <td class="text-right placeholdr">[$]</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div clas="divider"></div>
+      <h3>8.1 Aggregate estimated exposure</h3>
+      <tale>
+        <tbody>
+          <tr>
+            <td>Total estimated tax</td>
+           <td class="text-right placeholder">[$XX,XXX]</td>
+          </tr>          <tr>
+            <td>Total estimated interest</td>
+            <tdclass="text-right placeholder">[$X,XXX]</td>
+          </tr>
+          <tr>
+            <td>Total estimated penalties</td>
+            <td class="text-rght placeholder">[$X,XXX]</td>
+          </tr>
+          <tr>
+            ><strong>Estimated total exposure</strong></td>
+            <td class="text-ight placeholder"><strong>[$XX,XXX]</strong></td>
+          </tr>
+        body>
+      </table>
+    </section>
+
+    <!-- NEXT STEPS & REMEDIATION PLAN-->
+    <section class="section page-break" id="next-steps">
+      <div clas="section-header">
+        <div class="section-header-title">
+          <h2>. Next Steps & Remediation Plan</h2>
+        </div>
+        <div class="pill>Actionable roadmap</div>
+      </div>
+
+      <div class="guidance" data-gudance="true">
+        Translate findings into a prioritized remediation plan Separate quick wins (e.g., new registrations, configuration
+        updates)from more complex work (e.g., historical remediation, VDAs).
+      </div>
+
+     <table>
+        <thead>
+          <tr>
+            <th>Priority</th>
+           <th>Action item</th>
+            <th>Owner</th>
+            <th>Targt completion</th>
+            <th>Notes / dependencies</th>
+          </tr>
+       </thead>
+        <tbody>
+          <tr>
+            <td class="placehlder">P1</td>
+            <td class="placeholder">
+              [Register nd begin collection in &lt;state(s)&gt; where nexus is clearly established andcurrent activity
+              is ongoing.]
+            </td>
+             class="placeholder">[Customer / Avalara / Partner]</td>
+            <td clss="placeholder">[Date]</td>
+            <td class="placeholder">[Dependencis such as internal approvals, registration lead times]</td>
+          </tr>
+         <tr>
+            <td class="placeholder">P1</td>
+            <td clss="placeholder">
+              [Evaluate and, if appropriate, initiate VDA for states with significant historical exposure.]
+            </td>
+           <td class="placeholder">[Customer + Avalara advisory / tax counsel]</td>            <td class="placeholder">[Date]</td>
+            <td class="placeholder">[Summarize rationale; tie to financial exposure section]</td>
+          </tr>
+          <tr>
+            <td class="placeholder">P2</td>
+            <td class="placeholder">
+              [Implement or refine automated calculation and returns filing for in-scope jurisdictions.]
+            </td>
+            <td class="placeholder">[Customer + Avalara implementation team]</td>
+            <td class="placeholder">[Date]</td>
+            <td class="placeholder">[e.g., integration with Shopify and back-office systems]</td>
+          </tr>
+          <tr>
+            <td class="placeholder">P3</td>
+            <td class="placeholder">
+              [Enhance internal processes for exemption certificates, product taxability, and ongoing nexus monitoring.]
+           </td>
+            <td class="placeholder">[Customer operations / tax / finance]</td>
+            <td class="placeholder">[Date]</td>
+            <td class="placeholder">[Outline recurring review cadence and metrics]</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>9.1 Recommended timeline</h3>
+      <p class="placeholder">
+        [Provide a 30/60/90+ day view of key milestones, including discovery completion, registrations, remediation
+        decisions (e.g., VDAs), and go-live dates for automation and returns.]
+      </p>
+    </section>
+
+    <!-- APPENDICES -->
+    <section class="section page-break" id="appendices">
+      <div class="section-header">
+        <div class="section-header-title">
+          <h2>10. Appendices</h2>
+        </div>
+        <div class="pill">Reference detail</div>
+      </div>
+
+      <h3>Appendix A – Data summary tables</h3>
+      <div class="guidance" data-guidance="true">
+        Include summarized data that underpins the analysis (e.g., sales by state, by channel, by year; marketplace vs.
+        direct breakdowns). Avoid embedding raw transaction-level data in customer-facing reports.
+      </div>
+      <p class="placeholder">
+        [Insert or reference charts/tables summarizing sales and tax by state, channel, and year.]
+      </p>
+
+      <h3>Appendix B – Economic nexus threshold references</h3>
+      <div class="guidance" data-guidance="true">
+        Reference the tools or internal documents used to determine state-specific economic nexus thresholds and
+        evaluation periods.
+      </div>
+      <ul>
+        <li class="placeholder">
+          [Link to Avalara’s public or internal ecnomic nexus reference tools used during the assessment.]
+        </li>
+        <li class="placeholder">
+          [Note any states with no general sales tax (e.g., DE, MT, NH, OR) or unique local rules (e.g., local-only
+          taxes).]
+        </li>
+      </ul>
+
+      <h3>Appendix C – Glossary of terms</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Term</th>
+            <th>Definition (customer-friendly)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Economic nexus</td>
+            <td>
+              Nexus created when sales into a state exceed that state’s sales or transaction threshold, even without
+              physical presence.
+            </td>
+          </tr>
+          <tr>
+            <td>Physical nexus</td>
+            <td>
+              Nexus created by physical presence in a state, such as offices, employees, inventory, or on-site
+              activities.
+            </td>
+          </tr>
+          <tr>
+            <td>Marketplace facilitator</td>
+            <td>
+              A platform (such as an online marketplace) that may be required to collect and remit tax on behalf of
+              sellers.
+            </td>
+          </tr>
+          <tr>
+            <td>Voluntary disclosure agreement (VDA)</td>
+            <td>
+              A program offered by many states that can limit lookback periods and reduce penalties when businesses
+              proactively come forward about past tax obligations.
+            </td>
+          </tr>
+          <tr>
+            <td>Lookback period</td>
+            <td>
+              The period of past liability a state may require a business to address when it registers or resolves
+              historical non-compliance.
+            d>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section page-breaksmall muted">
+      <p>
+        This assessment is provided for informational purposes only and does not constitute legal or tax advice.
+        Customers should consult with their own tax advisors before making final decisions regarding registration,
+        filing, or remediation strategies.
+      </p>
+    </section>
+  </div>
+
+  <script>
+    function toggleAllGuidance() {
+      var blocks = document.querySelectorAll("[data-guidance='true']");
+      if (!blocks.length) return;
+      var anyisible = Array.prototype.some.call(blocks, function (b) {
+        return b.style.display !== "none";
+      });
+      Array.prototype.forEach.call(blocks, function (b) {
+        b.style.display = anyVisible ? "none" : "block";
+      });
+    }
+  </script>
+</body>
+</html>
